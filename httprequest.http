@@ -1,0 +1,7 @@
+POST http://localhost:8080/api/payments/pay
+Content-Type: application/json
+
+{
+  "amount": 100.0,
+  "paymentMethod": "CREDIT_CARD"
+}

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Ödeme Sistemi - SOLID</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; padding-top: 50px; background: #f4f7f6; }
+        .card { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); width: 350px; }
+        h2 { margin-top: 0; color: #333; }
+        .form-group { margin-bottom: 1rem; }
+        label { display: block; margin-bottom: .5rem; font-weight: bold; }
+        select, input { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; }
+        button:hover { background: #218838; }
+        #result { margin-top: 1rem; padding: 10px; border-radius: 4px; display: none; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Ödeme Ekranı</h2>
+    <div class="form-group">
+        <label>Ödeme Yöntemi</label>
+        <select id="method">
+            <option value="CREDIT_CARD">Kredi Kartı</option>
+            <option value="PAYPAL">PayPal</option>
+        </select>
+    </div>
+    <div class="form-group">
+        <label>Tutar (TL)</label>
+        <input type="number" id="amount" value="100">
+    </div>
+    <button onclick="sendPayment()">Ödemeyi Tamamla</button>
+    <div id="result"></div>
+</div>
+
+<script>
+    async function sendPayment() {
+        const method = document.getElementById('method').value;
+        const amount = document.getElementById('amount').value;
+        const resultDiv = document.getElementById('result');
+
+        try {
+            const response = await fetch('/api/payments/pay', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ amount: amount, paymentMethod: method })
+            });
+
+            const message = await response.text();
+            resultDiv.style.display = 'block';
+            resultDiv.style.background = response.ok ? '#d4edda' : '#f8d7da';
+            resultDiv.innerText = message;
+        } catch (error) {
+            alert("Sunucuya bağlanılamadı!");
+        }
+    }
+</script>
+
+</body>
+</html>
